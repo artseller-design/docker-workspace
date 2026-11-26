@@ -1,0 +1,400 @@
+Docker workstation assessment evidence: actual commands and captured output
+All timestamps are local. Exit code 1 for initial git config queries means the setting was absent.
+
+## 09 Git identity and remote - before and after configuration
+Recorded: 2026-11-26T15:23:00+09:00
+PS> git --version
+git version 2.56.0.windows.4
+Exit code: 0
+PS> git config --get user.name
+Exit code: 1
+PS> git config --get user.email
+Exit code: 1
+PS> git log -1 origin/main '--format=%an <%ae>'
+artseller-design <299375081+artseller-design@users.noreply.github.com>
+Exit code: 0
+PS> git config --local user.name artseller-design
+Exit code: 0
+PS> git config --local user.email 299375081+artseller-design@users.noreply.github.com
+Exit code: 0
+PS> git config --get user.name
+artseller-design
+Exit code: 0
+PS> git config --get user.email
+299375081+artseller-design@users.noreply.github.com
+Exit code: 0
+PS> git remote -v
+origin	https://github.com/artseller-design/docker-workspace.git (fetch)
+origin	https://github.com/artseller-design/docker-workspace.git (push)
+Exit code: 0
+PS> git add README.md
+Exit code: 0
+PS> git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   README.md
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	evidence/chmod-permission.png
+	evidence/chmod-permission.txt
+	evidence/docker-version-info.png
+	evidence/docker-version-info.txt
+	evidence/file-operations-summary.png
+	evidence/file-operations.txt
+	evidence/verification-2026-11-26.txt
+	evidence/verification-terminal-2026-11-26.txt
+
+Exit code: 0
+
+## 03 Docker CLI and full daemon information
+Recorded: 2026-11-26T15:23:01+09:00
+PS> docker --version
+Docker version 29.9.2, build a82e528
+Exit code: 0
+PS> docker info
+Client:
+ Version:    29.9.2
+ Context:    desktop-linux
+ Debug Mode: false
+ Plugins:
+  agent: Docker AI Agent Runner (Docker Inc.)
+    Version:  v1.152.0
+    Path:     C:\Program Files\Docker\cli-plugins\docker-agent.exe
+  ai: Docker AI Agent - Ask Gordon (Docker Inc.)
+    Version:  v1.33.0
+    Path:     C:\Program Files\Docker\cli-plugins\docker-ai.exe
+  buildx: Docker Buildx (Docker Inc.)
+    Version:  v0.38.1
+    Path:     C:\Program Files\Docker\cli-plugins\docker-buildx.exe
+  compose: Docker Compose (Docker Inc.)
+    Version:  v5.6.1
+    Path:     C:\Program Files\Docker\cli-plugins\docker-compose.exe
+  debug: Get a shell into any image or container (Docker Inc.)
+    Version:  0.49.0
+    Path:     C:\Program Files\Docker\cli-plugins\docker-debug.exe
+  desktop: Docker Desktop commands (Docker Inc.)
+    Version:  4.98.0
+    Path:     C:\Program Files\Docker\cli-plugins\docker-desktop.exe
+  dhi: CLI for managing Docker Hardened Images (Docker Inc.)
+    Version:  v0.0.9
+    Path:     C:\Program Files\Docker\cli-plugins\docker-dhi.exe
+  extension: Manages Docker extensions (Docker Inc.)
+    Version:  v0.2.32
+    Path:     C:\Program Files\Docker\cli-plugins\docker-extension.exe
+  init: Creates Docker-related starter files for your project (Docker Inc.)
+    Version:  v1.4.1
+    Path:     C:\Program Files\Docker\cli-plugins\docker-init.exe
+  mcp: Docker MCP Plugin (Docker Inc.)
+    Version:  v0.44.2
+    Path:     C:\Program Files\Docker\cli-plugins\docker-mcp.exe
+  model: Docker Model Runner (Docker Inc.)
+    Version:  v1.2.9
+    Path:     C:\Program Files\Docker\cli-plugins\docker-model.exe
+  offload: Docker Offload (Docker Inc.)
+    Version:  v0.7.35
+    Path:     C:\Program Files\Docker\cli-plugins\docker-offload.exe
+  pass: Docker Pass Secrets Manager Plugin (beta) (Docker Inc.)
+    Version:  v0.3.2
+    Path:     C:\Program Files\Docker\cli-plugins\docker-pass.exe
+  sandbox: "docker sandbox" is deprecated, use Docker Sandboxes instead (Docker Inc.)
+    Version:  v0.13.0
+    Path:     C:\Program Files\Docker\cli-plugins\docker-sandbox.exe
+  scout: Docker Scout (Docker Inc.)
+    Version:  v1.27.0
+    Path:     C:\Program Files\Docker\cli-plugins\docker-scout.exe
+
+Server:
+ Containers: 3
+  Running: 1
+  Paused: 0
+  Stopped: 2
+ Images: 2
+ Server Version: 29.9.2
+ Storage Driver: overlayfs
+  driver-type: io.containerd.snapshotter.v1
+ Logging Driver: local
+ Cgroup Driver: cgroupfs
+ Cgroup Version: 2
+ Plugins:
+  Volume: local
+  Network: bridge host ipvlan macvlan null overlay
+  Log: awslogs fluentd gcplogs gelf journald json-file local splunk syslog
+ CDI spec directories:
+  /etc/cdi
+  /var/run/cdi
+ Discovered Devices:
+  cdi: docker.com/gpu=webgpu
+ Swarm: inactive
+ Runtimes: io.containerd.runc.v2 nvidia runc
+ Default Runtime: runc
+ Init Binary: docker-init
+ containerd version: b7a25261e029d68978bbf290df0a62fc819b3c51
+ runc version: v1.5.2-0-g29dd3dc2
+ init version: de40ad0
+ Security Options:
+  seccomp
+   Profile: builtin
+  cgroupns
+ Kernel Version: 6.18.58.1-microsoft-standard-WSL2
+ Operating System: Docker Desktop
+ OSType: linux
+ Architecture: x86_64
+ CPUs: 24
+ Total Memory: 15.25GiB
+ Name: docker-desktop
+ ID: d32b06d1-71d6-4dac-a2a7-b0d897e7084f
+ Docker Root Dir: /var/lib/docker
+ Debug Mode: false
+ HTTP Proxy: http.docker.internal:3128
+ HTTPS Proxy: http.docker.internal:3128
+ No Proxy: hubproxy.docker.internal
+ Labels:
+  com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+ Experimental: false
+ Insecure Registries:
+  hubproxy.docker.internal:5555
+  127.0.0.0/8
+  ::1/128
+ Live Restore Enabled: false
+ Firewall Backend: iptables
+
+Exit code: 0
+
+## 04 hello-world
+Recorded: 2026-11-26T15:23:02+09:00
+PS> docker run --rm hello-world
+
+Hello from Docker!
+This message shows that your installation appears to be working correctly.
+
+To generate this message, Docker took the following steps:
+ 1. The Docker client contacted the Docker daemon.
+ 2. The Docker daemon pulled the "hello-world" image from the Docker Hub.
+    (amd64)
+ 3. The Docker daemon created a new container from that image which runs the
+    executable that produces the output you are currently reading.
+ 4. The Docker daemon streamed that output to the Docker client, which sent it
+    to your terminal.
+
+To try something more ambitious, you can run an Ubuntu container with:
+ $ docker run -it ubuntu bash
+
+Share images, automate workflows, and more with a free Docker ID:
+ https://hub.docker.com/
+
+For more examples and ideas, visit:
+ https://docs.docker.com/get-started/
+
+Exit code: 0
+
+## 01 Create, move and delete files inside a fresh named volume
+Recorded: 2026-11-26T15:23:31+09:00
+PS> docker volume ls --format {{.Name}}
+Exit code: 0
+PS> docker volume create --label assessment=docker-workstation-20261126 proof-volume-20261126
+proof-volume-20261126
+Exit code: 0
+PS> docker run --rm -v proof-volume-20261126:/data alpine sh -euxc 'echo proof > /data/demo.txt
+ls -l /data
+cat /data/demo.txt
+test -f /data/demo.txt
+mv /data/demo.txt /data/moved.txt
+ls -l /data
+test ! -e /data/demo.txt
+test -f /data/moved.txt
+cat /data/moved.txt
+rm /data/moved.txt
+ls -la /data
+test ! -e /data/moved.txt'
+Unable to find image 'alpine:latest' locally
+latest: Pulling from library/alpine
+881fc932939e: Pulling fs layer
+881fc932939e: Already exists
+86ff264fe568: Download complete
+c35a7d82b8fa: Download complete
+Digest: sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+Status: Downloaded newer image for alpine:latest
++ echo proof
++ ls -l /data
+total 4
+-rw-r--r--    1 root     root             6 Nov 26 06:23 demo.txt
++ cat /data/demo.txt
+proof
++ test -f /data/demo.txt
++ mv /data/demo.txt /data/moved.txt
++ ls -l /data
+total 4
+-rw-r--r--    1 root     root             6 Nov 26 06:23 moved.txt
++ test '!' -e /data/demo.txt
++ test -f /data/moved.txt
++ cat /data/moved.txt
+proof
++ rm /data/moved.txt
++ ls -la /data
+total 8
+drwxr-xr-x    2 root     root          4096 Nov 26 06:23 .
+drwxr-xr-x    1 root     root          4096 Nov 26 06:23 ..
++ test '!' -e /data/moved.txt
+Exit code: 0
+PS> docker volume inspect proof-volume-20261126 --format 'Name={{.Name}} Driver={{.Driver}} Mountpoint={{.Mountpoint}}'
+Name=proof-volume-20261126 Driver=local Mountpoint=/var/lib/docker/volumes/proof-volume-20261126/_data
+Exit code: 0
+PS> docker volume rm proof-volume-20261126
+proof-volume-20261126
+Exit code: 0
+
+## 02 and 15 chmod, symbolic and octal permissions in a disposable container
+Recorded: 2026-11-26T15:23:35+09:00
+PS> docker run --rm alpine sh -euxc 'touch /tmp/permission-demo
+chmod 755 /tmp/permission-demo
+ls -l /tmp/permission-demo
+stat -c ''%a %n'' /tmp/permission-demo
+chmod 644 /tmp/permission-demo
+ls -l /tmp/permission-demo
+stat -c ''%a %n'' /tmp/permission-demo'
++ touch /tmp/permission-demo
++ chmod 755 /tmp/permission-demo
++ ls -l /tmp/permission-demo
+-rwxr-xr-x    1 root     root             0 Nov 26 06:23 /tmp/permission-demo
++ stat -c '%a %n' /tmp/permission-demo
+755 /tmp/permission-demo
++ chmod 644 /tmp/permission-demo
++ ls -l /tmp/permission-demo
+-rw-r--r--    1 root     root             0 Nov 26 06:23 /tmp/permission-demo
++ stat -c '%a %n' /tmp/permission-demo
+644 /tmp/permission-demo
+Exit code: 0
+
+## 17 Read-only bind mount of the actual project directory
+Recorded: 2026-11-26T15:23:35+09:00
+PS> docker run --rm --mount type=bind,source=C:\Users\a010755651175117\Downloads\python_quiz_game\docker-workspace,target=/workspace,readonly alpine ls -la /workspace
+total 32
+drwxrwxrwx    1 root     root          4096 Nov 26 06:21 .
+drwxr-xr-x    1 root     root          4096 Nov 26 06:23 ..
+drwxrwxrwx    1 root     root          4096 Nov 26 06:23 .git
+-rwxrwxrwx    1 root     root            82 Nov 17 05:24 Dockerfile
+-rwxrwxrwx    1 root     root         24728 Nov 26 06:22 README.md
+drwxrwxrwx    1 root     root          4096 Nov 26 06:23 evidence
+-rwxrwxrwx    1 root     root           361 Nov 17 05:24 index.html
+Exit code: 0
+
+## 05 Full image and container lists after temporary tests
+Recorded: 2026-11-26T15:23:36+09:00
+PS> docker images
+IMAGE                ID             DISK USAGE   CONTENT SIZE   EXTRA
+alpine:latest        f59abe656b69         13MB         3.94MB        
+hello-world:latest   1e4c05b897a7       25.9kB         9.49kB   U    
+my-nginx:latest      31eade5e6014       93.7MB         26.4MB   U    
+Exit code: 0
+PS> docker ps -a
+CONTAINER ID   IMAGE                COMMAND                  CREATED          STATUS                      PORTS                                     NAMES
+6099a05d68ef   hello-world:latest   "/hello"                 32 minutes ago   Exited (0) 32 minutes ago                                             strange_galois
+747b9bad045e   hello-world          "/hello"                 9 days ago       Exited (0) 9 days ago                                                 sleepy_napier
+ef1cbc572d7f   my-nginx             "/docker-entrypoint.…"   9 days ago       Up 31 minutes               0.0.0.0:8080->80/tcp, [::]:8080->80/tcp   my-web
+Exit code: 0
+
+## 13 Network mode and published port
+Recorded: 2026-11-26T15:25:52+09:00
+PS> docker inspect my-web --format 'NetworkMode={{.HostConfig.NetworkMode}} PortBindings={{json .HostConfig.PortBindings}}'
+NetworkMode=bridge PortBindings={"80/tcp":[{"HostIp":"","HostPort":"8080"}]}
+Exit code: 0
+PS> docker port my-web
+80/tcp -> 0.0.0.0:8080
+80/tcp -> [::]:8080
+Exit code: 0
+
+## 16 Preventive port diagnosis - no port conflict was induced
+Recorded: 2026-11-26T15:25:52+09:00
+PS> $taskListeners = Get-NetTCPConnection -State Listen -ErrorAction Stop
+    $taskPort8080 = @($taskListeners | Where-Object LocalPort -eq 8080)
+    $taskPort8080 | Select-Object LocalAddress, LocalPort, State, OwningProcess | Format-Table -AutoSize
+    $taskPort8080.OwningProcess | Sort-Object -Unique | ForEach-Object {
+        Get-Process -Id $_ | Select-Object Id, ProcessName
+    } | Format-Table -AutoSize
+    'Listeners on 8081: ' + @($taskListeners | Where-Object LocalPort -eq 8081).Count
+
+LocalAddress LocalPort  State OwningProcess
+------------ ---------  ----- -------------
+::1               8080 Listen         25004
+::                8080 Listen         19672
+127.0.0.1         8080 Listen         25004
+
+
+
+   Id ProcessName       
+   -- -----------       
+19672 com.docker.backend
+25004 wslrelay          
+
+
+Listeners on 8081: 0
+PS> netstat -ano | Select-String ':8080\s'
+
+  TCP    0.0.0.0:8080           0.0.0.0:0              LISTENING       19672
+  TCP    10.70.104.186:61063    10.60.30.12:8080       ESTABLISHED     13028
+  TCP    127.0.0.1:8080         0.0.0.0:0              LISTENING       25004
+  TCP    [::]:8080              [::]:0                 LISTENING       19672
+  TCP    [::1]:8080             [::]:0                 LISTENING       25004
+
+## 10 Actual project structure and files
+Recorded: 2026-11-26T15:25:53+09:00
+PS> Get-ChildItem -Force | Select-Object Mode, Name | Format-Table -AutoSize
+
+Mode   Name      
+----   ----      
+d--h-- .git      
+d----- evidence  
+-a---- Dockerfile
+-a---- index.html
+-a---- README.md
+PS> git ls-files --cached --others --exclude-standard
+"evidence/Docker \354\204\234\353\262\204 \354\240\225\353\263\264 \354\240\225\354\203\201 \354\266\234\353\240\245.png"
+"evidence/Docker \354\227\224\354\247\204 \354\227\260\352\262\260 \354\213\244\355\214\250.png"
+evidence/chmod-permission.png
+evidence/chmod-permission.txt
+evidence/file-operations-summary.png
+evidence/file-operations.txt
+evidence/verification-2026-11-26.txt
+evidence/verification-terminal-2026-11-26.txt
+"evidence/\353\263\264\354\231\204 \354\235\264\353\257\270\354\247\200.png"
+"evidence/\354\232\224\354\225\275 \352\270\260\353\241\235.txt"
+Dockerfile
+README.md
+evidence/copy-error.png
+evidence/docker-build.png
+evidence/docker-error.png
+evidence/docker-info.png
+evidence/docker-logs.png
+evidence/docker-rebuild.png
+evidence/favicon-error.png
+evidence/favicon-fixed.png
+evidence/file-operations.png
+evidence/git-commit.png
+evidence/volume-test.png
+evidence/web-success.png
+index.html
+Exit code: 0
+
+## 14 Actual Dockerfile
+Recorded: 2026-11-26T15:25:53+09:00
+PS> Get-Content -LiteralPath Dockerfile
+FROM nginx:alpine
+
+COPY index.html /usr/share/nginx/html/index.html
+
+EXPOSE 80
+
+## Existing web server after verification
+Recorded: 2026-11-26T15:25:53+09:00
+PS> $taskResponse = Invoke-WebRequest -Uri 'http://localhost:8080' -UseBasicParsing -TimeoutSec 10
+    $taskHtml = [System.Text.Encoding]::UTF8.GetString($taskResponse.RawContentStream.ToArray())
+    [pscustomobject]@{StatusCode = $taskResponse.StatusCode; HeadingFound = $taskHtml.Contains('Docker 웹 서버 실행 성공!')} | Format-Table -AutoSize
+    if ($taskResponse.StatusCode -ne 200 -or -not $taskHtml.Contains('Docker 웹 서버 실행 성공!')) { throw 'Web server verification failed.' }
+
+StatusCode HeadingFound
+---------- ------------
+       200         True

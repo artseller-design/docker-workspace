@@ -1,0 +1,9 @@
+PowerShell / Docker 컨테이너 파일 권한 검증 기록
+목적: Nginx가 제공하는 index.html을 소유자·그룹·기타 사용자 모두 읽을 수 있고, 불필요한 실행 권한은 제거된 644(rw-r--r--) 권한으로 설정한다.
+
+PS> docker exec my-web sh -c "ls -l /usr/share/nginx/html/index.html; chmod 644 /usr/share/nginx/html/index.html; ls -l /usr/share/nginx/html/index.html; stat -c '%a %n' /usr/share/nginx/html/index.html"
+-rwxr-xr-x    1 root     root           361 Nov 17 05:24 /usr/share/nginx/html/index.html
+-rw-r--r--    1 root     root           361 Nov 17 05:24 /usr/share/nginx/html/index.html
+644 /usr/share/nginx/html/index.html
+
+변경 전 권한은 755(rwxr-xr-x)였고, chmod 실행 후 644(rw-r--r--)로 변경되었다.

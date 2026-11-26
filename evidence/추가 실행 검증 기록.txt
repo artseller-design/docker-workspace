@@ -1,0 +1,103 @@
+﻿Verification time: 2026-11-26T15:03:13+09:00
+PS> Get-CimInstance -ClassName Win32_OperatingSystem | Select-Object Caption, Version, BuildNumber
+    $PSVersionTable.PSVersion.ToString()
+
+Caption                  Version    BuildNumber
+-------                  -------    -----------
+Microsoft Windows 11 Pro 10.0.26300 26300      
+5.1.26100.9818
+
+
+
+PS> docker --version
+    if ($LASTEXITCODE -ne 0) { throw 'Docker version check failed.' }
+    docker info --format 'ServerVersion={{.ServerVersion}} OperatingSystem={{.OperatingSystem}} Containers={{.Containers}} Images={{.Images}}'
+    if ($LASTEXITCODE -ne 0) { throw 'Docker daemon check failed.' }
+Docker version 29.9.2, build a82e528
+ServerVersion=29.9.2 OperatingSystem=Docker Desktop Containers=3 Images=2
+
+PS> docker ps --filter name=^/my-web$ --format 'Name={{.Names}} State={{.State}} Ports={{.Ports}}'
+    if ($LASTEXITCODE -ne 0) { throw 'Container check failed.' }
+    $taskResponse = Invoke-WebRequest -Uri 'http://localhost:8080' -UseBasicParsing -TimeoutSec 10
+    $taskHtml = [System.Text.Encoding]::UTF8.GetString($taskResponse.RawContentStream.ToArray())
+    $taskHeading = $taskHtml.Contains('Docker 웹 서버 실행 성공!')
+    $taskFavicon = $taskHtml.Contains('href="data:,"')
+    [pscustomobject]@{StatusCode = $taskResponse.StatusCode; HeadingFound = $taskHeading; FaviconDeclared = $taskFavicon} | Format-Table -AutoSize
+    if ($taskResponse.StatusCode -ne 200 -or -not $taskHeading -or -not $taskFavicon) { throw 'Web response check failed.' }
+Name=my-web State=running Ports=0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
+
+StatusCode HeadingFound FaviconDeclared
+---------- ------------ ---------------
+       200         True            True
+
+
+
+PS> docker exec my-web stat -c '%a %U:%G %n' /usr/share/nginx/html/index.html
+    if ($LASTEXITCODE -ne 0) { throw 'File permission check failed.' }
+    docker exec my-web chmod 644 /usr/share/nginx/html/index.html
+    if ($LASTEXITCODE -ne 0) { throw 'chmod failed.' }
+    $taskMode = docker exec my-web stat -c '%a %U:%G %n' /usr/share/nginx/html/index.html
+    if ($LASTEXITCODE -ne 0) { throw 'Permission recheck failed.' }
+    Write-Output $taskMode
+    if ($taskMode -ne '644 root:root /usr/share/nginx/html/index.html') { throw 'Unexpected final permission.' }
+644 root:root /usr/share/nginx/html/index.html
+644 root:root /usr/share/nginx/html/index.html
+
+PS> $taskDemoRoot = Join-Path (Get-Location).Path '.file-operations-demo'
+    if (Test-Path -LiteralPath $taskDemoRoot) { throw 'Demo folder already exists; refusing to overwrite it.' }
+    $taskSourceDirectory = Join-Path $taskDemoRoot 'source'
+    $taskArchiveDirectory = Join-Path $taskDemoRoot 'archive'
+    $taskSource = Join-Path $taskSourceDirectory 'operation.txt'
+    $taskDestination = Join-Path $taskArchiveDirectory 'operation.txt'
+    foreach ($taskTarget in @($taskSource, $taskDestination)) {
+        if (-not [System.IO.Path]::GetFullPath($taskTarget).StartsWith($taskDemoRoot + '\', [System.StringComparison]::OrdinalIgnoreCase)) { throw 'Path is outside the demo folder.' }
+    }
+    New-Item -ItemType Directory -Path $taskSourceDirectory, $taskArchiveDirectory | Out-Null
+    New-Item -ItemType File -Path $taskSource -Value 'temporary proof' | Select-Object Name, Length | Format-Table -AutoSize
+    Move-Item -LiteralPath $taskSource -Destination $taskDestination
+    [pscustomobject]@{Stage = 'After move'; SourceExists = (Test-Path -LiteralPath $taskSource); DestinationExists = (Test-Path -LiteralPath $taskDestination)} | Format-Table -AutoSize
+    if ((Test-Path -LiteralPath $taskSource) -or -not (Test-Path -LiteralPath $taskDestination)) { throw 'Move verification failed.' }
+    if ((Get-Content -LiteralPath $taskDestination -Raw) -ne 'temporary proof') { throw 'File content changed.' }
+    Remove-Item -LiteralPath $taskDestination
+    [pscustomobject]@{Stage = 'After delete'; SourceExists = (Test-Path -LiteralPath $taskSource); DestinationExists = (Test-Path -LiteralPath $taskDestination)} | Format-Table -AutoSize
+    if ((Test-Path -LiteralPath $taskSource) -or (Test-Path -LiteralPath $taskDestination)) { throw 'Delete verification failed.' }
+    Remove-Item -LiteralPath $taskSourceDirectory
+    Remove-Item -LiteralPath $taskArchiveDirectory
+    Remove-Item -LiteralPath $taskDemoRoot
+    'DemoFolderExists=' + (Test-Path -LiteralPath $taskDemoRoot)
+
+Name          Length
+----          ------
+operation.txt     15
+
+
+
+Stage      SourceExists DestinationExists
+-----      ------------ -----------------
+After move        False              True
+
+
+
+Stage        SourceExists DestinationExists
+-----        ------------ -----------------
+After delete        False             False
+
+
+DemoFolderExists=False
+
+PS> git --version
+    git log --oneline --reverse HEAD
+    git log --oneline HEAD..origin/main
+    git remote -v
+    git ls-remote origin refs/heads/main
+    if ($LASTEXITCODE -ne 0) { throw 'Remote branch verification failed.' }
+git version 2.56.0.windows.4
+2fb8daf Initial Docker web server setup
+403178e Add README and Docker verification evidence
+7dc3980 Add file permission verification instructions
+9056a40 Add file operation evidence
+origin	https://github.com/artseller-design/docker-workspace.git (fetch)
+origin	https://github.com/artseller-design/docker-workspace.git (push)
+9056a4049c7b0af4f67ed98bf7d7af4b9c08aabc	refs/heads/main
+
+All recorded checks completed successfully.

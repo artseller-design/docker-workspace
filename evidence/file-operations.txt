@@ -1,0 +1,20 @@
+PowerShell 파일 생성·이동·삭제 검증 기록
+실행 위치: docker-workspace
+
+PS> New-Item -ItemType File .file-operations-demo\source\operation.txt
+    생성 완료: operation.txt
+
+PS> Move-Item .file-operations-demo\source\operation.txt .file-operations-demo\archive\operation.txt
+    이동 완료: archive\operation.txt
+
+PS> Get-ChildItem .file-operations-demo\archive
+
+Name          Length
+----          ------
+operation.txt     24
+
+PS> Remove-Item .file-operations-demo\archive\operation.txt
+    삭제 완료: operation.txt
+
+PS> Test-Path .file-operations-demo\archive\operation.txt
+False

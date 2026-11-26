@@ -1,0 +1,10 @@
+Docker 클라이언트 및 데몬 상태 검증 기록
+
+PS> docker --version
+Docker version 29.9.2, build a82e528
+
+PS> docker info --format "Server Version: {{.ServerVersion}}`nOperating System: {{.OperatingSystem}}`nContainers: {{.Containers}}`nImages: {{.Images}}"
+Server Version: 29.9.2
+Operating System: Docker Desktop
+Containers: 1
+Images: 1
